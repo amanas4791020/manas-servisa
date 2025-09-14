@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json" />
+  
+  <!-- Базовые SEO мета-теги (будут перезаписаны компонентом SEOHelmet) -->
+  <title>Мастер Манас - Сантехник и Электрик в Алматы (ПОЛНАЯ ВЕРСИЯ)</title>
+  <meta name="description" content="Профессиональные сантехнические и электрические услуги в Алматы. Быстрый выезд 24/7, гарантия качества, честные цены. ПОЛНАЯ ВЕРСИЯ с онлайн-оплатой, программой лояльности и PWA поддержкой. Звоните +7-705-553-53-32" />
+  <meta name="keywords" content="сантехник алматы, электрик алматы, вызов сантехника, ремонт сантехники, установка электрики, онлайн оплата, kaspi pay" />
+  <meta name="robots" content="index, follow" />
+  <meta name="language" content="ru" />
+  <meta name="author" content="Мастер Манас" />
+  
+  <!-- PWA мета-теги -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Мастер Манас" />
+  <meta name="theme-color" content="#2563EB" />
+  <meta name="msapplication-TileColor" content="#2563EB" />
+  
+  <!-- PWA иконки -->
+  <link rel="apple-touch-icon" sizes="72x72" href="/icons/icon-72x72.png" />
+  <link rel="apple-touch-icon" sizes="96x96" href="/icons/icon-96x96.png" />
+  <link rel="apple-touch-icon" sizes="128x128" href="/icons/icon-128x128.png" />
+  <link rel="apple-touch-icon" sizes="144x144" href="/icons/icon-144x144.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="384x384" href="/icons/icon-384x384.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512x512.png" />
+  
+  <!-- Предварительная загрузка критических ресурсов -->
+  <link rel="preload" href="/images/master-manas.png" as="image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+  <!-- DNS prefetch для внешних ресурсов -->
+  <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+  
+  <!-- Favicon и иконки -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png" />
+  
+  <!-- Geo теги -->
+  <meta name="geo.region" content="KZ-75" />
+  <meta name="geo.placename" content="Алматы" />
+  <meta name="geo.position" content="43.238949;76.889709" />
+  <meta name="ICBM" content="43.238949, 76.889709" />
+  
+  <!-- Open Graph базовые теги -->
+  <meta property="og:site_name" content="Мастер Манас" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:type" content="website" />
+  
+  <!-- Structured Data для организации -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Мастер Манас",
+    "description": "Сантехнические и электрические услуги в Алматы",
+    "telephone": "+7-705-553-53-32",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Алматы",
+      "addressCountry": "KZ"
+    },
+    "openingHours": "Mo-Su 00:00-24:00",
+    "paymentAccepted": "Kaspi Pay, Cash, Card",
+    "currenciesAccepted": "KZT"
+  }
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  
+  <!-- PWA установка баннер -->
+  <div id="pwa-install-banner" style="display:none; position:fixed; bottom:20px; left:20px; right:20px; background:#2563eb; color:white; padding:15px; border-radius:10px; z-index:1000;">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <strong>Установить приложение</strong>
+        <div style="font-size:14px; opacity:0.9;">Для быстрого доступа к услугам</div>
+      </div>
+      <div>
+        <button id="pwa-install-btn" style="background:white; color:#2563eb; border:none; padding:8px 16px; border-radius:5px; margin-right:10px; cursor:pointer;">Установить</button>
+        <button id="pwa-dismiss-btn" style="background:transparent; color:white; border:1px solid white; padding:8px 16px; border-radius:5px; cursor:pointer;">Позже</button>
+      </div>
+    </div>
+  </div>
+  
+  <script type="module" src="/src/main.tsx"></script>
+  
+  <!-- PWA Service Worker -->
+  <script>
+    // Регистрация Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then((registration) => {
+            console.log('Service Worker зарегистрирован:', registration);
+          })
+          .catch((error) => {
+            console.error('Ошибка регистрации Service Worker:', error);
+          });
+      });
+    }
+
+    // PWA установка
+    let deferredPrompt;
+    const installBanner = document.getElementById('pwa-install-banner');
+    const installBtn = document.getElementById('pwa-install-btn');
+    const dismissBtn = document.getElementById('pwa-dismiss-btn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBanner.style.display = 'block';
+    });
+
+    installBtn.addEventListener('click', () => {
+      installBanner.style.display = 'none';
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            console.log('PWA установлено');
+          }
+          deferredPrompt = null;
+        });
+      }
+    });
+
+    dismissBtn.addEventListener('click', () => {
+      installBanner.style.display = 'none';
+    });
+
+    // Скрыть баннер после установки
+    window.addEventListener('appinstalled', () => {
+      installBanner.style.display = 'none';
+      console.log('PWA установлено');
+    });
+  </script>
+</body>
+
+</html>
